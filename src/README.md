@@ -87,8 +87,15 @@ System.out.println(Comparador.mayor("ana", "zoe"));     // zoe
 
 ## ex4
 ### Wildcard ? extends (solo lectura, "Producer")
+* En Java, los wildcards (?) se usan sobre todo con genéricos para hacer que un método pueda trabajar con diferentes tipos relacionados entre sí.
 * ```List<? extends Number>``` significa "una lista de algún subtipo desconocido de `Number`" (puede ser `Integer`, `Double`, `Float`)
 * Sirve para leer datos de forma flexible.
+
+La idea clave es esta:
+* ``? extends T`` → Producer → principalmente lees datos.
+* ``? super T`` → Consumer → principalmente escribes datos.
+* ``?`` → tipo completamente desconocido.
+
 ```java
 static double sumar(List<? extends Number> lista) {
   double total = 0;
