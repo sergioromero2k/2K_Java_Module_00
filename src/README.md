@@ -113,3 +113,18 @@ sumar(decimales);
 ```
 ## ex5
 ### Wildcard ? super (solo escritura, "Consumer")
+* ``List<? super Integer>`` significa "una lista de Integer o de algún supertipo de Integer" (Number, Object...). Sirve para escribir de forma flexible, aquí sí puedes usar ``.add()`` porque, sea cual sea el supertipo real de la lista, un ``Integer`` siempre "cabe" ahí. 
+* Lo que pierdes es la lectura precisa: si sacas un elemento, el compilador solo te garantiza que es un ``Object``, no un ``Integer``.
+* Si la lista produce datos para ti (tú solo lees) → ? ``extends``.
+* Si la lista consume datos tuyos (tú solo escribes) → ? ``super``.
+```java
+static void agregar(List<? super Integer> lista, int valor) {
+  lista.add(valor); // esto SÍ es seguro
+}
+
+// Uso:
+List<Number> numeros = new ArrayList<>();
+List<Object> objetos = new ArrayList<>();
+agregar(numeros, 10);
+agregar(objetos, 20);
+```
