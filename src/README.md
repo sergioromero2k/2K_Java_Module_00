@@ -128,3 +128,83 @@ List<Object> objetos = new ArrayList<>();
 agregar(numeros, 10);
 agregar(objetos, 20);
 ```
+* En java, los comodines (wildcards `?`) permiten trabajar con polimorfismo en tipos genéricos. Cuando utilizamos `? super T`, estamos definiendo un **lower-bounded wildcard** (comodín con límite inferior). Esto significa que el tipo aceptado es `T` o cualquier clase superclase de `T`.
+
+La regla de oro para saber cuándo usar ``extends`` o ``super`` es el acrónimo **PECS**.
+* ``Producer Extends(? extends T)`` si tu estructura de datos produce datos (es decir, solo vas a leer o extraer elementos de ella), usa `extends`. Al leer, sabes como mínimo que los elementos son de tipo `T`. Sin embargo, no puedes escribir en ella porque Java no sabe el tipo exacto(podría ser una subclase específica y romperías la seguridad de tipos.).
+* ```Consumer Super(? super T)``` si tu estructura de datos consume datos(es decir, vas a escribir o añadir elementos en ella), usa ``super``.
+
+| Sintaxis                  | Significado                                 |
+| ------------------------- | ------------------------------------------- |
+| `<T>`                     | Tipo genérico sin restricción               |
+| `<T extends X>`           | `T` debe ser `X` o cumplir esa restricción  |
+| `?`                       | Tipo desconocido                            |
+| `? extends X`             | Algún subtipo de `X`; normalmente leer      |
+| `? super X`               | `X` o algún supertipo; normalmente escribir |
+| `Caja<?>`                 | Caja de un tipo desconocido                 |
+| `List<? extends Caja<?>>` | Lista de cajas de cualquier tipo            |
+
+#### Number y sus subtipos
+```
+Number
+├── Byte
+├── Short
+├── Integer
+├── Long
+├── Float
+└── Double
+
+List<? extends Number>
+→ puede recibir List<Integer>
+→ puede recibir List<Double>
+→ puede recibir List<Float>
+→ etc.
+→ pero cada lista tiene UN tipo concreto.
+```
+#### Una lista de Integer o de cualquier SUPERCLASE de Integer.
+```
+Object
+   ↑
+Number
+   ↑
+Integer
+
+List<Integer>
+List<Number>
+List<Object>
+
+                    Object
+                  /   |    \
+             Number String Persona
+                |
+             Integer
+```
+### ¿Por qué aparece tanto Object?
+Porque ``Object`` es la clase padre de prácticamente todas las clases de Java.
+Por ejemplo:
+* String
+* Integer
+* Double
+* Persona
+* Coche
+* ArrayList
+Todos heredan directa o indirectamente de: ``Object``.
+
+## ex6
+### Combinando todo (wildcards con tipos genéricos anidados)
+Puedes combinar wildcards con clases genéricas ya creadas.
+```java
+class Caja<T> {
+  private T contenido;
+  public Caja(T contenido) { this.contenido = contenido; }
+  public T getContenido() { return contenido; }
+}
+
+static int contarCajas(List<? extends Caja<?>> cajas) {
+  return cajas.size();
+}
+```
+## ex7
+* **Type erasure** es el mecanismo que usa Java para implementar generics: en tiempo de compilación, toda la información sobre ``T`` se usa para comprobar tipos, pero luego se borra.
+* Al compilar, ``T`` se reemplaza por `Object` (o por el bound si tiene uno), y el bytecode final no sabe nada sobre "genéricos". Es decir `List<String>` y `List<Integer>` son literalmente la misma clase en tiempo de ejecución: `List`.
+* 
