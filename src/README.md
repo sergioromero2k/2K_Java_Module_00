@@ -56,5 +56,63 @@ t.start();
 
 ## ex01
 ### Runnable en vez de Thread
+* Normalmente un programa Java empieza ejecutándose en un hilo principal llamado: ``main``.
 * Aquí aparece una idea importante de diseño de Java, puedes hacer que una clase sea un hilo heredando de ``Thread``: MiClase -> Thread, pero Java solo permite `herencia de una clase`. Es decir, solo permite herencia de una clase.
-* 
+
+En el EX0, tu clase **era un Thread.**
+En el EX1, tu clase **representa una tarea que puede ejecutar un Thread.**
+
+* ``Runnable`` es una interfaz de Java, puedes pensar en una interfaz como un contrato.
+Cuando haces: ``class Informant implements Runnable``. Mi clase se compromete a proporcionar el comportamiento necesario para ser ejecutada como una tarea.
+```java
+class Informant implements Runnable {
+
+  public void run() {
+    // trabajo del informante
+  }
+}
+// Fijate en algo importante Informant NO es Thread, es simplemente una clase que implementa Runnable.
+Informant informant = new Informant();
+new Thread(informant).start();
+```
+```
+new Informant()
+       ↓
+    tarea
+       ↓
+new Thread(...)
+       ↓
+   Thread
+       ↓
+    start()
+       ↓
+nuevo hilo
+       ↓
+Informant.run()
+```
+## ex02
+Aquí se ejecutan varios hilos ejecutándose al mismo tiempo. En este ejercicio vamos a repetir los aprendido en el EX1:
+* **Runnable** = tarea
+* **Thread** = quien ejecuta la tarea.
+```
+Tarea A → Thread A → start()
+Tarea B → Thread B → start()
+Tarea C → Thread C → start() 
+```
+* 3 hilos independientes, no significa que sean 3 programas diferentes, todos pertenecen al mismo programa Java, pero cada uno tiene su propio hilo de ejecución.
+### ``start``no significa "ejecuta ahora mismo"
+* Esto es importa, cuando hace ``threadA.start();`` java inicia el proceso de poner ese hilo en ejecución, pero el momento exacto en que ese hilo obtiene tiempo de CPU no está bajo tu control.
+```
+start()
+  ↓
+Thread preparado para ejecutarse
+  ↓
+scheduler decide cuándo ejecutarlo
+  ↓
+run()
+```
+* El scheduler es el componente que decide qué hilo obtiene tiempo de ejecución, no necesitas profundizar todavía en cómo funciona internamente. Lo importante para este ejercicio es: ``El orden exacto de ejecución de varios Threads no está garantizado.``
+* No puedes predecir de forma fiable el orden exacto, se recomienda no intentar forzar el orden porque entonces estarías eliminando precisamente el comportamiento que quieres estudiar.
+* Estas aprendiendo **Concurrencia** != **ejecución secuencial**
+
+## ex03
