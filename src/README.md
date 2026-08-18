@@ -113,6 +113,79 @@ run()
 ```
 * El scheduler es el componente que decide qué hilo obtiene tiempo de ejecución, no necesitas profundizar todavía en cómo funciona internamente. Lo importante para este ejercicio es: ``El orden exacto de ejecución de varios Threads no está garantizado.``
 * No puedes predecir de forma fiable el orden exacto, se recomienda no intentar forzar el orden porque entonces estarías eliminando precisamente el comportamiento que quieres estudiar.
-* Estas aprendiendo **Concurrencia** != **ejecución secuencial**
+* Estás aprendiendo **Concurrencia** != **ejecución secuencial**
 
 ## ex03
+### El Testigo que No Espera (join)
+* Este ejercicio trata de cómo hacer que un hilo espere a que otro hilo termine.
+```
+EX0 → Thread + start()
+EX1 → Runnable + Thread
+EX2 → varios Threads ejecutándose concurrentemente
+EX3 → join() para esperar a otro Thread
+```
+* El problema es que el hilo ``main`` lanza un hilo secundario y continúa su camino inmediatamente hasta terminar su propio código, sin importarle si el hilo secundario ya acabó o no.
+* Aquí aparece ``join()`` significa, conceptualmente: "Espera a que este hilo termine", `join()` no detiene el otro hilo.
+* ``Thread.sleep()`` hace que el hilo que lo llama duerma durante un tiempo.
+
+```java
+thread.start();
+thread.join();
+System.out.println("Interview finished.");
+```
+```
+MAIN THREAD
+     |
+     | start()
+     ↓
+Interview Thread
+     |
+     | mensaje 1
+     | mensaje 2
+     | mensaje 3
+     |
+     | termina
+     ↓
+     └───────────────┐
+                     ↓
+MAIN               join()
+                     |
+                     ↓
+               continúa
+                     |
+                     ↓
+             "Interview finished."
+```
+#### ``sleep()`` y ``join()`` son diferentes
+* ``sleep()`` el propio hilo se pausa durante un tiempo.
+* ``join()`` el hilo que llama a `join()` espera a que otro Thread termine.
+* El hilo que llama ``join()`` espera a que otro Thread termine.
+```
+Thread
+  |
+  +── sleep()
+  |
+  └── duerme temporalmente
+  
+ main
+ |
+ +── join()
+ |
+ └── espera a OTRO hilo
+```
+
+## ex04
+Ocurre cuando varios hilos acceden y modifican una misma variable compartida al mismo tiempo, sin ningún mecanismo de coordinación, y el resultado final depende del orden exacto (impredecible) en que se intercalan sus operaciones.
+
+Si dos hilos ejecutan estos pasos entrelazados, puede pasar esto:
+```java
+Hilo A lee goldBars = 5
+Hilo B lee goldBars = 5
+Hilo A calcula 5 + 1 = 6, escribe goldBars = 6
+Hilo B calcula 5 + 1 = 6, escribe goldBars = 6   ← ¡se pierde un incremento!
+```
+Esto se llama **race condition (condición de carrera).** Con 100 hilos compitiendo, el resultado final casi nunca es el esperado.
+
+### ¿Qué hace ``synchronized``?
+Cada objeto tiene asociado un monitor(también llamado `lock` o `candado intrínseco`). `synchronized` obliga a que solo un hilo a la vez pueda ejecutar el código protegido por ese monitor.
+Los demás hilos que intenten entrar quedan bloqueados(esperando) hasta que el hilo que tiene el candado lo libere.
