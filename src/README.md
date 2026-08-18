@@ -175,7 +175,9 @@ Thread
 ```
 
 ## ex04
-Ocurre cuando varios hilos acceden y modifican una misma variable compartida al mismo tiempo, sin ningún mecanismo de coordinación, y el resultado final depende del orden exacto (impredecible) en que se intercalan sus operaciones.
+* El objetivo de este ejercicio es no usar ``synchronized`` para ver qué ocurre cuando varios hilos modifican una variable `goldBars` sin protección.
+* Ocurre cuando varios hilos acceden y modifican una misma variable compartida al mismo tiempo, sin ningún mecanismo de coordinación, y el resultado final depende del orden exacto (impredecible) en que se intercalan sus operaciones.
+* ``join()`` espera a que termine un hilo, `synchronized` evita que varios hilos accedan simultáneamente a una sección crítica.
 
 Si dos hilos ejecutan estos pasos entrelazados, puede pasar esto:
 ```java
@@ -188,4 +190,37 @@ Esto se llama **race condition (condición de carrera).** Con 100 hilos compitie
 
 ### ¿Qué hace ``synchronized``?
 Cada objeto tiene asociado un monitor(también llamado `lock` o `candado intrínseco`). `synchronized` obliga a que solo un hilo a la vez pueda ejecutar el código protegido por ese monitor.
-Los demás hilos que intenten entrar quedan bloqueados(esperando) hasta que el hilo que tiene el candado lo libere.
+Los demás hilos que intenten entrar quedan **bloqueados(esperando)** hasta que el hilo que tiene el candado lo libere.
+
+#### Método sincronizado
+```java
+public class Contador {
+  private int valor = 0;
+
+  public synchronized void incrementar() {
+    valor++;   // sección crítica protegida
+  }
+}
+// Aquí el candado usado es el del objeto this (la instancia de Contador). Si dos hilos llaman a incrementar() sobre el mismo objeto, se ejecutan uno después del otro, nunca al mismo tiempo.
+```
+
+#### Bloque sincronizado
+```java
+public class Contador {
+  private int valor = 0;
+  private final Object lock = new Object();
+
+  public void incrementar() {
+    synchronized (lock) {
+      valor++;   // sección crítica protegida
+    }
+  }
+}
+```
+* Puedes sincronizar solo la parte del método que realmente lo necesita (mejor rendimiento).
+* Puedes usar un objeto de candado distinto a ``this``, evitando que código externo bloquee tu objeto sin querer.
+
+## ex05
+### La Caja Fuerte Blindada — synchronized
+* ``synchronized`` permite establecer una especie de turno de acceso, solo un hilo puede ejecutar simultáneamente la sección protegida por el mismo monitor.
+* 
