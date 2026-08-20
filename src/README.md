@@ -222,5 +222,84 @@ public class Contador {
 
 ## ex05
 ### La Caja Fuerte Blindada — synchronized
+* Cuando tienes varios hilos ejecutándose al mismo tiempo y todos modifican **la misma variable**, pueden ocurrir problemas de concurrencia.
 * ``synchronized`` permite establecer una especie de turno de acceso, solo un hilo puede ejecutar simultáneamente la sección protegida por el mismo monitor.
-* 
+
+Un hilo entra, protegiendo una operación:
+```
+Hilo A → entra
+Hilo B → espera
+Hilo C → espera
+
+// Cuando A termina
+Hilo A → sale
+Hilo B → entra
+Hilo C → espera
+
+// Después
+Hilo B → sale
+Hilo C → entra
+Así evitas que varios hilos modifiquen simultáneamente el recurso compartido.
+```
+### El concepto importante: ``monitor``
+Para entender ``synchronized``, tienes que conocer el concepto de monitor.
+En java, cada objeto puede actuar como un monitor -> ``Object monitor = new Object();``
+Puedes imaginarlo como una puerta con una única llave:
+```
+             MONITOR
+                │
+        ┌───────┴───────┐
+        │               │
+     Hilo A           Hilo B
+        │               │
+      tiene            espera
+      la llave
+```
+### ``synchronized`` en un bloque
+* Una de las formas más habituales.
+```java
+synchronized (objeto) {
+    // sección crítica
+}
+```
+* **sección crítica** es una parte del programa donde se accede a un recurso compartido y que no debería ser ejecutada simultáneamente por varios hilos.
+```java
+public void incrementar() {
+
+  System.out.println("Preparando incremento");
+
+  synchronized (this) {
+    valor++;
+  }
+
+  System.out.println("Incremento terminado");
+}
+```
+La sección crítica sería solamente:
+```java
+synchronized (this) {
+    valor++;
+}
+```
+* No necesitas necesariamente bloquear todo el método, es importante porque cuanto más código bloquees, menos concurrencia permites.
+### ``synchronized`` en un método
+* También puedes sincronizar directamente un método:
+```java
+public synchronized void incrementar() {
+  valor++;
+}
+// Es equivalente conceptualmente a proteger el acceso mediante el monitor del objeto:
+public void incrementar() {
+
+  synchronized (this) {
+    valor++;
+  }
+}
+// La diferencia práctica es que con el método sincronizado todo el método queda protegido.
+// Por ejemplo:
+public synchronized void incrementar() {
+  System.out.println("Empieza");
+  valor++;
+  System.out.println("Termina");
+}
+```
