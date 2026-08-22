@@ -1,16 +1,74 @@
-# 2K_Java_Module
-2K_Java_Module
+# Java Fundamentals | Learning Roadmap
 
-| Módulo | Nombre temático | Temas que aprenderás |
-|--------|----------------|------------------------|
-| **00** ✅| Raíces del Código | Sintaxis básica, `Scanner`, condicionales, recursividad, `switch`, métodos estáticos, primer contacto con Spring Boot |
-| **01** ✅| Vivero Forestal | Clases y objetos, constructores, `this`, `toString()`, encapsulamiento (`private`/getters/setters), herencia (`extends`, `super()`), polimorfismo básico |
-| **02** ✅| Garden Guardian (Estaciones Espaciales) | Manejo de excepciones: `try/catch/finally`, `throw`/`throws`, excepciones checked vs unchecked, excepciones personalizadas (jerarquías propias) |
-| **03** ✅| Dimensión Pixel | Java Collections Framework: `record`, `ArrayList`, `HashSet`/`TreeSet`, `HashMap`, `Deque`/`Stack`, arrays estáticos |
-| **04** ✅| El Sindicato de la Resiliencia (recortado) | Streams (`filter`, `map`, `sorted`, `distinct`), method references (`::`), `Optional` (`findFirst`, `orElse`, `filter`, `isPresent`), lectura/escritura de archivos (`Files.lines`, `Files.write`, try-with-resources), JSON con Jackson (lectura y escritura) |
-| **05** ✅| Gestión de Recursos | `AutoCloseable` personalizado, ciclo de vida de objetos, cierre seguro de recursos |
-| **06** ✅| Persistencia de Datos | Serialización binaria (`.ser`), comparación con JSON, introducción a por qué JSON se usa más en la práctica |
-| **07** ✅| Interfaces y Abstracción | `interface`, clases abstractas, métodos `default`, contratos y polimorfismo real |
-| **08** ✅| Genéricos | `Generics` (`<T>`), clases y métodos genéricos, wildcards (`? extends`, `? super`) |
-| **09**  | Concurrencia | `Thread`, `Runnable`, sincronización, condiciones de carrera |
-| **10** *(propuesto)* | Proyecto Integrador | API REST con Spring Boot uniendo POO, excepciones, colecciones, streams y JSON en un proyecto real |
+[![Java](https://img.shields.io/badge/Java-17%2B-orange?logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
+[![Status](https://img.shields.io/badge/Status-In%20Progress-yellow)]()
+[![License](https://img.shields.io/badge/License-MIT-blue)]()
+
+Welcome to my **Java Fundamentals** repository! This is where I document my journey learning and mastering Java, module by module, from the basics to intermediate/advanced concepts.
+
+> **Note:** The original modules were written in Spanish (my native language). This README has been translated into English so a wider audience can follow along; feel free to explore the source code and comments directly, or translate further as needed for your own study.
+
+---
+
+## Philosophy Behind This Repository
+
+This roadmap was designed with one goal in mind: **learning Java deeply, not superficially**. Unlike a traditional academic approach — where topics are often just skimmed — this repository focuses on understanding the **"why"** and the **"how"** behind the language's core building blocks, in order to build a solid, professional foundation.
+
+Every module is self-contained, documented, and built around practical, hands-on exercises rather than theory alone.
+
+---
+
+## Course Modules
+
+| Module | Status | Theme | Key Topics |
+|:------:|:------:|-------|------------|
+| 00 | ✅ | **Code Roots** | Basic syntax, `Scanner`, conditionals, recursion, `switch`, static methods, first contact with Spring Boot |
+| 01 | ✅ | **Forest Nursery** | Classes & objects, constructors, `this`, `toString()`, encapsulation, inheritance, basic polymorphism |
+| 02 | ✅ | **Garden Guardian** | Exception handling (`try/catch/finally`, `throw`/`throws`), checked vs. unchecked exceptions, custom exceptions |
+| 03 | ✅ | **Pixel Dimension** | Java Collections Framework: `record`, `ArrayList`, `HashSet`/`TreeSet`, `HashMap`, `Deque`/`Stack`, static arrays |
+| 04 | ✅ | **The Resilience Union** | Streams (`filter`, `map`, `sorted`), method references (`::`), `Optional`, file I/O, JSON with Jackson |
+| 05 | ✅ | **Resource Management** | Custom `AutoCloseable`, object lifecycle, safe resource closing |
+| 06 | ✅ | **Data Persistence** | Binary serialization (`.ser`), comparison with JSON, and practical use cases |
+| 07 | ✅ | **Interfaces & Abstraction** | `interface`, abstract classes, default methods, contracts, real-world polymorphism |
+| 08 | ✅ | **Generics** | Generic classes and methods (`<T>`), wildcards (`? extends`, `? super`) |
+| 09 | ✅ | **Concurrency** | `Thread`, `Runnable`, synchronization, and race condition prevention |
+
+**Legend:** ✅ Completed · In progress · Planned
+
+---
+
+## How to Explore This Repository
+
+Each module lives in its own directory with fully documented source code.
+
+Clone the repository to run the exercises locally:
+
+```bash
+git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+```
+
+### Requirements
+
+- **Java 17+**
+- An IDE of your choice — **IntelliJ IDEA** is highly recommended
+
+### Suggested structure
+
+```
+├── 00-code-roots/
+├── 01-forest-nursery/
+├── 02-garden-guardian/
+├── 03-pixel-dimension/
+├── 04-resilience-union/
+├── 05-resource-management/
+├── 06-data-persistence/
+├── 07-interfaces-abstraction/
+├── 08-generics/
+└── 09-concurrency/
+```
+
+---
+
+## Contact
+
+This repository is part of my ongoing evolution as a developer. If you have suggestions, questions, or tips on improving the code, I'd love to hear from you — feel free to open an **issue** or submit a **pull request**!
