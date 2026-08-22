@@ -1,8 +1,8 @@
 # Java Fundamentals | Learning Roadmap
 
 [![Java](https://img.shields.io/badge/Java-17%2B-orange?logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
-[![Status](https://img.shields.io/badge/Status-In%20Progress-yellow)]()
-[![License](https://img.shields.io/badge/License-MIT-blue)]()
+[![Status](https://img.shields.io/badge/Status-Finished-brightgreen)]()
+[![License](https://img.shields.io/badge/License-MIT-blue)](./LICENSE)
 
 Welcome to my **Java Fundamentals** repository! This is where I document my journey learning and mastering Java, module by module, from the basics to intermediate/advanced concepts.
 
